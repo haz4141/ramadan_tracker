@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ramadan Tracker - Track your fasting, Quran reading, and good deeds.">
+    <title>Ramadan Tracker - Your Ramadan Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🌙 Ramadan<span>Track</span></a>
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#quran">Quran</a>
+                <a href="#deeds">Good Deeds</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <span class="badge">🌙 Blessed Month</span>
+            <h1>Ramadan <span class="gradient-text">Tracker</span></h1>
+            <p class="subtitle">Track your fasting, Quran reading, prayers, and good deeds throughout the blessed month.
+            </p>
+            <div class="ramadan-countdown" id="countdown">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">DASHBOARD</span>
+                <h2>Your Progress</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card fasting">
+                    <div class="stat-icon">☀️</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="fastingDays">0</span>
+                        <span class="stat-label">Days Fasted</span>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" id="fastingProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card tarawih">
+                    <div class="stat-icon">🌙</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="tarawihNights">0</span>
+                        <span class="stat-label">Tarawih Nights</span>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" id="tarawihProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card quran">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="quranJuz">0</span>
+                        <span class="stat-label">Juz Read</span>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" id="quranProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card sadaqah">
+                    <div class="stat-icon">💝</div>
+                    <div class="stat-info">
+                        <span class="stat-value">$<span id="sadaqahTotal">0</span></span>
+                        <span class="stat-label">Sadaqah Given</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-tracker">
+                <h3>Today's Tracker</h3>
+                <div class="tracker-grid">
+                    <div class="tracker-item">
+                        <input type="checkbox" id="todayFast" onchange="updateToday()">
+                        <label for="todayFast">☀️ Completed Fasting</label>
+                    </div>
+                    <div class="tracker-item">
+                        <input type="checkbox" id="todayTarawih" onchange="updateToday()">
+                        <label for="todayTarawih">🌙 Prayed Tarawih</label>
+                    </div>
+                    <div class="tracker-item">
+                        <input type="checkbox" id="todayFajr" onchange="updateToday()">
+                        <label for="todayFajr">🌅 Fajr on Time</label>
+                    </div>
+                    <div class="tracker-item">
+                        <input type="checkbox" id="todayQuran" onchange="updateToday()">
+                        <label for="todayQuran">📖 Read Quran</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quran" class="quran-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">QURAN</span>
+                <h2>Quran Reading Progress</h2>
+            </div>
+
+            <div class="quran-tracker">
+                <p class="quran-goal">Goal: Complete the Quran (30 Juz) during Ramadan</p>
+
+                <div class="juz-grid" id="juzGrid">
+                    <!-- Generated by JS -->
+                </div>
+
+                <div class="quran-stats">
+                    <div class="q-stat">
+                        <span class="q-label">Completed</span>
+                        <span class="q-value" id="juzCompleted">0/30</span>
+                    </div>
+                    <div class="q-stat">
+                        <span class="q-label">Daily Target</span>
+                        <span class="q-value">1 Juz</span>
+                    </div>
+                    <div class="q-stat">
+                        <span class="q-label">On Track</span>
+                        <span class="q-value" id="onTrack">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="deeds" class="deeds-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">GOOD DEEDS</span>
+                <h2>Track Your Good Deeds</h2>
+            </div>
+
+            <div class="deeds-grid">
+                <div class="deed-card">
+                    <h3>💝 Sadaqah (Charity)</h3>
+                    <form id="sadaqahForm">
+                        <div class="form-group">
+                            <label>Amount ($)</label>
+                            <input type="number" id="sadaqahAmount" placeholder="0.00" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Note (optional)</label>
+                            <input type="text" id="sadaqahNote" placeholder="e.g., Food donation">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Add Sadaqah</button>
+                    </form>
+                    <div class="sadaqah-history" id="sadaqahHistory"></div>
+                </div>
+
+                <div class="deed-card">
+                    <h3>✨ Daily Good Deeds</h3>
+                    <div class="deeds-checklist">
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed1" onchange="saveDeed(1)">
+                            <span>🤲 Made extra dua</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed2" onchange="saveDeed(2)">
+                            <span>😊 Smiled at someone</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed3" onchange="saveDeed(3)">
+                            <span>🍽️ Fed a fasting person</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed4" onchange="saveDeed(4)">
+                            <span>📱 Shared Islamic knowledge</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed5" onchange="saveDeed(5)">
+                            <span>🤝 Helped someone</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed6" onchange="saveDeed(6)">
+                            <span>🙏 Made istighfar</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed7" onchange="saveDeed(7)">
+                            <span>💕 Called family/friends</span>
+                        </label>
+                        <label class="deed-item">
+                            <input type="checkbox" id="deed8" onchange="saveDeed(8)">
+                            <span>🕌 Prayed at mosque</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="journal-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">REFLECTION</span>
+                <h2>Daily Journal</h2>
+            </div>
+
+            <div class="journal-card">
+                <form id="journalForm">
+                    <div class="form-group">
+                        <label>Today's Reflection</label>
+                        <textarea id="journalEntry" rows="4"
+                            placeholder="What are you grateful for today? What did you learn?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Entry</button>
+                </form>
+                <div class="journal-history" id="journalHistory"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 RamadanTrack. May your Ramadan be blessed. 🌙</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
